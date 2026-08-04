@@ -20,6 +20,20 @@ import type { AiAction, SeatingState } from "./types";
 
 const STORAGE_KEY = "harbor-seating-v1";
 
+function readStoredState(): SeatingState | null {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as SeatingState;
+    if (parsed?.employees && parsed?.seats && parsed?.assignments) {
+      return parsed;
+    }
+  } catch {
+    // ignore corrupt storage
+  }
+  return null;
+}
+
 interface SeatingContextValue {
   state: SeatingState;
   selectedSeatId: string | null;
@@ -45,18 +59,20 @@ export function SeatingProvider({ children }: { children: ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as SeatingState;
-        if (parsed?.employees && parsed?.seats && parsed?.assignments) {
-          setState(parsed);
-        }
-      }
-    } catch {
-      // ignore corrupt storage
-    }
-    setHydrated(true);
+    let cancelled = false;
+
+    // Defer so hydration reads do not setState synchronously in the effect body
+    const id = window.setTimeout(() => {
+      if (cancelled) return;
+      const stored = readStoredState();
+      if (stored) setState(stored);
+      setHydrated(true);
+    }, 0);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(id);
+    };
   }, []);
 
   useEffect(() => {

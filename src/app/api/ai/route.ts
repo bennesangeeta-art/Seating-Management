@@ -255,7 +255,7 @@ function localFallback(prompt: string, state: SeatingState): AiResponse {
 
   return {
     message:
-      "No AI API key configured. Try: “Move Ava Chen to seat C2”, “Swap Marcus Webb and Priya Nair”, or “Unassign Noah Kim”. Add GROQ_API_KEY or GEMINI_API_KEY for full natural language.",
+      'No AI API key configured. Try: "Move Ava Chen to seat C2", "Swap Marcus Webb and Priya Nair", or "Unassign Noah Kim". Add GROQ_API_KEY or GEMINI_API_KEY for full natural language.',
     actions: [],
   };
 }

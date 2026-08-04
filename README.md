@@ -2,8 +2,8 @@
 
 A web app for viewing and managing employee seat assignments in an office, plus an **Admin AI** panel that reallocates seats from natural-language prompts.
 
-**Live demo:** _(add after deploy)_  
-**Repository:** _(add after push)_
+**Live demo:** [https://harbor-seating.vercel.app](https://harbor-seating.vercel.app)  
+**Repository:** [github.com/bennesangeeta-art/Seating-Management](https://github.com/bennesangeeta-art/Seating-Management)
 
 ## Features
 
